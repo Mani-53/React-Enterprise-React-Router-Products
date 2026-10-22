@@ -1,56 +1,188 @@
-import React from "react";
-function Contact() {
-    return (
-        <div id="maincontact">
-            <h1 style={{ margin: "0px", fontSize: "2.5em", fontWeight: "600", fontFamily: "Arial, sans-serif", color: "darkcyan" }}>Contact us</h1>
-            <p style={{fontFamily:"-apple-system",fontSize:"1em",fontWeight:"300",color:"darkcyan"}}>Have a question or idea? Contact us anytime and we’ll get back to you as soon as possible.</p>
-            <div id="addressanduser">
-                <div id="address">
-                    <table >
-                        <tbody>
-                            <tr className="tr">
-                                <td className="contacttd"><strong>Address:</strong></td>
-                                <td className="contacttd"><p>Silk city of Andhra Pradesh</p></td>
-                            </tr>
-                            <tr className="tr">
-                                <td className="contacttd"><strong>Mobile:</strong></td>
-                                <td className="contacttd"><p>+91 96XXXXXX46</p></td>
-                            </tr>
-                            <tr className="tr">
-                                <td className="contacttd"><strong>E-mail</strong></td>
-                                <td className="contacttd">
-                                    <p>ap@gmail.com</p>
-                                </td>
-                            </tr>
-                            <tr className="tr">
-                                <td className="contacttd"><strong>Working hours:</strong></td>
-                                <td className="contacttd"><p>9:00 AM to 6:00 PM</p></td>
-                            </tr>
-                        </tbody>
-                    </table>
+import React, { useState } from "react";
 
+function Contact() {
+    const [formData, setFormData] = useState({
+        name: "",
+        email: "",
+        subject: "",
+        message: ""
+    });
+    const [submitted, setSubmitted] = useState(false);
+
+    const handleChange = (e) => {
+        setFormData({ ...formData, [e.target.name]: e.target.value });
+    };
+
+    const handleSubmit = (e) => {
+        e.preventDefault();
+        if (formData.name && formData.email && formData.message) {
+            setSubmitted(true);
+            setTimeout(() => {
+                setSubmitted(false);
+                setFormData({ name: "", email: "", subject: "", message: "" });
+            }, 4000);
+        }
+    };
+
+    return (
+        <main className="contact-page">
+            <div className="contact-container">
+                <div className="contact-header">
+                    <span className="section-tag">Get in Touch</span>
+                    <h1 className="contact-title">We'd Love to Hear From You</h1>
+                    <p className="contact-subtitle">
+                        Have a question, feedback, or a partnership inquiry? Reach out anytime and our team will respond promptly.
+                    </p>
                 </div>
-                <div id="user">
-                    <table>
-                        <tbody>
-                            <tr>
-                                <td className="usertd"><strong>Name</strong></td>
-                                <td className="usertd"><input type="text" placeholder="Enter your name" /></td>
-                            </tr>
-                            <tr>
-                                <td className="usertd"><strong>E-mail</strong></td>
-                                <td className="usertd"><input type="email" placeholder="Enter your email" /></td>
-                            </tr>
-                            <tr>
-                                <td className="usertd" id="texttd"><strong>Textarea</strong></td>
-                                <td className="usertd"><textarea placeholder="Enter your message" id="textarea" /></td>
-                            </tr>
-                        </tbody>
-                    </table>
-                    <button id="btn">Send Details</button>
+
+                <div className="contact-layout">
+                    {/* Contact Details Column */}
+                    <div className="contact-info-card">
+                        <h2 className="info-title">Contact Information</h2>
+                        <p className="info-desc">
+                            Fill out the form or reach us directly through any of our channels below.
+                        </p>
+
+                        <div className="contact-items-list">
+                            <div className="contact-item">
+                                <div className="contact-icon">
+                                    <i className="bi bi-geo-alt-fill"></i>
+                                </div>
+                                <div className="contact-text">
+                                    <strong>Our Location</strong>
+                                    <p>Silk City of Andhra Pradesh, India</p>
+                                </div>
+                            </div>
+
+                            <div className="contact-item">
+                                <div className="contact-icon">
+                                    <i className="bi bi-telephone-fill"></i>
+                                </div>
+                                <div className="contact-text">
+                                    <strong>Phone Support</strong>
+                                    <p><a href="tel:+919600000046">+91 96XXXXXX46</a></p>
+                                </div>
+                            </div>
+
+                            <div className="contact-item">
+                                <div className="contact-icon">
+                                    <i className="bi bi-envelope-fill"></i>
+                                </div>
+                                <div className="contact-text">
+                                    <strong>Email Address</strong>
+                                    <p><a href="mailto:support@flavorcart.com">support@flavorcart.com</a></p>
+                                </div>
+                            </div>
+
+                            <div className="contact-item">
+                                <div className="contact-icon">
+                                    <i className="bi bi-clock-fill"></i>
+                                </div>
+                                <div className="contact-text">
+                                    <strong>Working Hours</strong>
+                                    <p>Mon - Sat: 9:00 AM - 6:00 PM IST</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div className="contact-social-links">
+                            <span className="social-label">Follow Us:</span>
+                            <div className="social-icons">
+                                <a href="#instagram" aria-label="Instagram"><i className="bi bi-instagram"></i></a>
+                                <a href="#twitter" aria-label="Twitter"><i className="bi bi-twitter-x"></i></a>
+                                <a href="#facebook" aria-label="Facebook"><i className="bi bi-facebook"></i></a>
+                                <a href="#linkedin" aria-label="LinkedIn"><i className="bi bi-linkedin"></i></a>
+                            </div>
+                        </div>
+                    </div>
+
+                    {/* Contact Form Column */}
+                    <div className="contact-form-card">
+                        <h2 className="form-title">Send Us a Message</h2>
+                        
+                        {submitted ? (
+                            <div className="form-success-banner">
+                                <i className="bi bi-check-circle-fill"></i>
+                                <div>
+                                    <h4>Thank you, {formData.name || "friend"}!</h4>
+                                    <p>Your message has been sent successfully. We'll be in touch soon.</p>
+                                </div>
+                            </div>
+                        ) : null}
+
+                        <form onSubmit={handleSubmit} className="contact-form">
+                            <div className="form-group-row">
+                                <div className="form-group">
+                                    <label htmlFor="name">Your Name *</label>
+                                    <div className="input-with-icon">
+                                        <i className="bi bi-person"></i>
+                                        <input
+                                            type="text"
+                                            id="name"
+                                            name="name"
+                                            required
+                                            placeholder="John Doe"
+                                            value={formData.name}
+                                            onChange={handleChange}
+                                        />
+                                    </div>
+                                </div>
+
+                                <div className="form-group">
+                                    <label htmlFor="email">Your Email *</label>
+                                    <div className="input-with-icon">
+                                        <i className="bi bi-envelope"></i>
+                                        <input
+                                            type="email"
+                                            id="email"
+                                            name="email"
+                                            required
+                                            placeholder="john@example.com"
+                                            value={formData.email}
+                                            onChange={handleChange}
+                                        />
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div className="form-group">
+                                <label htmlFor="subject">Subject</label>
+                                <div className="input-with-icon">
+                                    <i className="bi bi-chat-left-text"></i>
+                                    <input
+                                        type="text"
+                                        id="subject"
+                                        name="subject"
+                                        placeholder="Order inquiry, recipe feedback, etc."
+                                        value={formData.subject}
+                                        onChange={handleChange}
+                                    />
+                                </div>
+                            </div>
+
+                            <div className="form-group">
+                                <label htmlFor="message">Your Message *</label>
+                                <textarea
+                                    id="message"
+                                    name="message"
+                                    required
+                                    rows="4"
+                                    placeholder="Write your message here..."
+                                    value={formData.message}
+                                    onChange={handleChange}
+                                ></textarea>
+                            </div>
+
+                            <button type="submit" className="btn-contact-submit">
+                                <i className="bi bi-send-fill"></i>
+                                <span>Send Message</span>
+                            </button>
+                        </form>
+                    </div>
                 </div>
             </div>
-        </div>
-    )
+        </main>
+    );
 }
-export default Contact
+
+export default Contact;
